@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>扫雷</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="controls">
+      <div class="left-group">
+        <label for="difficulty">难度：</label>
+        <select id="difficulty">
+          <option value="beginner">初级 9×9 / 10 雷</option>
+          <option value="intermediate">中级 16×16 / 40 雷</option>
+          <option value="expert">高级 30×16 / 99 雷</option>
+          <option value="custom">自定义</option>
+        </select>
+        <button id="reset" aria-label="重新开始">😊</button>
+        <div class="custom" aria-label="自定义难度">
+          <input id="custom-cols" type="number" min="5" max="40" value="9" aria-label="列" title="列 (宽)" />
+          <span>×</span>
+          <input id="custom-rows" type="number" min="5" max="30" value="9" aria-label="行" title="行 (高)" />
+          <span>雷</span>
+          <input id="custom-mines" type="number" min="1" max="99" value="10" aria-label="雷数" title="雷数" />
+          <button id="apply-custom">应用</button>
+        </div>
+      </div>
+      <div class="status">
+        <span id="mines">雷: 0</span>
+        <span id="flags">旗: 0</span>
+        <span id="remaining">剩余: 0</span>
+        <span id="timer">时间: 00:00</span>
+        <span id="best">最佳: --:--</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="board" class="board" role="grid" aria-label="扫雷棋盘"></div>
+    </main>
+
+    <footer class="tips">
+      <p>左键翻开，右键插旗；移动端长按插旗。</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
